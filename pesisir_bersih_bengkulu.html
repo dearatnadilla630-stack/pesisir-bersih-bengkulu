@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PesisirBersih — Edukasi & Laporan Sampah Bengkulu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean:    #0a4f6e;
+    --teal:     #0e7c7b;
+    --seafoam:  #4caf8c;
+    --sand:     #f5efe6;
+    --bark:     #3d2b1f;
+    --mist:     #e8f4f0;
+    --foam:     #ffffff;
+    --text:     #1c2b24;
+    --sub:      #5a7268;
+    --accent:   #e8824a;
+    --danger:   #c0392b;
+    --nav-h:    64px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--foam);
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(14,124,123,0.12);
+    display: flex; align-items: center;
+    padding: 0 2rem;
+    gap: 2rem;
+  }
+
+  .nav-brand {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ocean);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .nav-brand span { color: var(--seafoam); }
+
+  .nav-links {
+    display: flex; gap: 0.25rem;
+    list-style: none;
+    margin-left: auto;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--sub);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.4rem 0.85rem;
+    border-radius: 99px;
+    transition: background 0.18s, color 0.18s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--mist);
+    color: var(--teal);
+  }
+
+  /* ── SECTIONS BASE ── */
+  section {
+    padding: 96px 0 80px;
+    scroll-margin-top: var(--nav-h);
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--seafoam);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 600;
+    color: var(--ocean);
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-sub {
+    color: var(--sub);
+    font-size: 1.05rem;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO / BERANDA ── */
+  #beranda {
+    padding-top: calc(var(--nav-h) + 64px);
+    padding-bottom: 0;
+    background: linear-gradient(160deg, #f0f9f6 0%, #e4f4ef 40%, #d8eee8 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #beranda::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(76,175,140,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding-bottom: 64px;
+  }
+
+  .hero-copy { position: relative; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    background: rgba(76,175,140,0.15);
+    border: 1px solid rgba(76,175,140,0.3);
+    border-radius: 99px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--ocean);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-desc {
+    color: var(--sub);
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--ocean);
+    color: #fff;
+    text-decoration: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 99px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: var(--teal); transform: translateY(-2px); }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(14,124,123,0.12);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    backdrop-filter: blur(6px);
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ocean);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-num span { font-size: 1rem; color: var(--seafoam); }
+
+  .stat-label { font-size: 0.82rem; color: var(--sub); }
+
+  /* Hero visual side */
+  .hero-visual {
+    display: flex; flex-direction: column; gap: 1rem;
+    position: relative;
+  }
+
+  .beach-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(14,124,123,0.1);
+    box-shadow: 0 4px 24px rgba(10,79,110,0.07);
+    display: flex; align-items: center; gap: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .beach-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(10,79,110,0.12); }
+
+  .beach-icon {
+    font-size: 1.8rem;
+    width: 52px; height: 52px;
+    background: var(--mist);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .beach-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    color: var(--ocean);
+    margin-bottom: 0.2rem;
+    font-size: 1rem;
+  }
+
+  .beach-desc { font-size: 0.82rem; color: var(--sub); line-height: 1.4; }
+
+  /* Wave divider */
+  .wave-divider {
+    width: 100%; overflow: hidden;
+    line-height: 0;
+    margin-top: -2px;
+  }
+  .wave-divider svg { display: block; width: 100%; }
+
+  /* ── TUJUAN ── */
+  #tujuan {
+    background: var(--ocean);
+    padding: 80px 0;
+  }
+
+  #tujuan .section-label { color: var(--seafoam); }
+  #tujuan .section-title { color: #fff; }
+  #tujuan .section-sub { color: rgba(255,255,255,0.65); }
+
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .goal-item {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: background 0.2s;
+  }
+  .goal-item:hover { background: rgba(255,255,255,0.11); }
+
+  .goal-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--seafoam);
+    line-height: 1;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .goal-text h4 {
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    font-size: 0.97rem;
+  }
+
+  .goal-text p { color: rgba(255,255,255,0.55); font-size: 0.85rem; line-height: 1.5; }
+
+  /* ── EDUKASI ── */
+  #edukasi { background: var(--sand); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .edu-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(10,79,110,0.08);
+    box-shadow: 0 2px 16px rgba(10,79,110,0.05);
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .edu-card:hover { box-shadow: 0 8px 40px rgba(10,79,110,0.12); transform: translateY(-3px); }
+
+  .edu-card-header {
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    user-select: none;
+  }
+
+  .edu-icon {
+    font-size: 1.6rem;
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .edu-icon.organic  { background: #e8f5e9; }
+  .edu-icon.plastic  { background: #fff3e0; }
+  .edu-icon.eco      { background: #e3f2fd; }
+  .edu-icon.tips     { background: #f3e5f5; }
+
+  .edu-card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ocean);
+    flex: 1;
+  }
+
+  .edu-toggle {
+    font-size: 1.1rem;
+    color: var(--sub);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .edu-card.open .edu-toggle { transform: rotate(180deg); }
+
+  .edu-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.25s;
+    padding: 0 1.5rem;
+  }
+  .edu-card.open .edu-body {
+    max-height: 400px;
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  .edu-body p { color: var(--sub); font-size: 0.93rem; line-height: 1.7; margin-bottom: 0.75rem; }
+  .edu-body p:last-child { margin-bottom: 0; }
+
+  .fact-tag {
+    display: inline-block;
+    background: var(--mist);
+    color: var(--teal);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.25rem 0.7rem;
+    border-radius: 99px;
+    margin-bottom: 0.75rem;
+  }
+
+  /* edu tips list */
+  .tips-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+  .tips-list li {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    color: var(--sub);
+    line-height: 1.5;
+  }
+  .tips-list li::before {
+    content: '✓';
+    color: var(--seafoam);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── LAPORAN ── */
+  #laporan { background: #fff; }
+
+  .report-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: flex-start;
+    margin-top: 2.5rem;
+  }
+
+  .form-card {
+    background: var(--mist);
+    border-radius: 24px;
+    padding: 2rem;
+  }
+
+  .form-group { margin-bottom: 1.25rem; }
+
+  label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ocean);
+    margin-bottom: 0.45rem;
+    letter-spacing: 0.02em;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    border: 1.5px solid rgba(10,79,110,0.15);
+    border-radius: 10px;
+    padding: 0.7rem 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.93rem;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.18s, box-shadow 0.18s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(14,124,123,0.12);
+  }
+
+  textarea { resize: vertical; min-height: 90px; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--ocean);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.85rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.97rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+  .btn-submit:hover { background: var(--teal); transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+
+  .success-msg {
+    display: none;
+    margin-top: 1rem;
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    color: #2e7d32;
+    font-size: 0.88rem;
+    text-align: center;
+  }
+  .success-msg.show { display: block; }
+
+  /* Report list */
+  .report-list-panel { }
+
+  .report-counter {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    color: var(--sub);
+    margin-bottom: 1.25rem;
+  }
+  .report-counter strong { color: var(--ocean); font-size: 1.5rem; }
+
+  .report-list { display: flex; flex-direction: column; gap: 0.85rem; max-height: 520px; overflow-y: auto; padding-right: 4px; }
+
+  .report-list::-webkit-scrollbar { width: 4px; }
+  .report-list::-webkit-scrollbar-thumb { background: rgba(14,124,123,0.25); border-radius: 99px; }
+
+  .report-item {
+    background: var(--mist);
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--seafoam);
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .ri-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.4rem; }
+
+  .ri-name { font-weight: 500; color: var(--ocean); font-size: 0.92rem; }
+
+  .ri-tag {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 99px;
+    font-weight: 500;
+    background: rgba(76,175,140,0.15);
+    color: var(--teal);
+  }
+  .ri-tag.organik  { background: #e8f5e9; color: #2e7d32; }
+  .ri-tag.anorganik { background: #fff3e0; color: #e65100; }
+  .ri-tag.campuran { background: #f3e5f5; color: #6a1b9a; }
+  .ri-tag.b3 { background: #ffebee; color: #b71c1c; }
+
+  .ri-loc { font-size: 0.8rem; color: var(--sub); margin-bottom: 0.35rem; }
+  .ri-loc::before { content: '📍 '; }
+
+  .ri-desc { font-size: 0.83rem; color: var(--sub); line-height: 1.5; }
+
+  .ri-time { font-size: 0.72rem; color: rgba(90,114,104,0.6); margin-top: 0.4rem; }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--sub);
+  }
+  .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+  .empty-state p { font-size: 0.88rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bark);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.83rem;
+    line-height: 1.7;
+  }
+  footer strong { color: rgba(255,255,255,0.85); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .goals-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .report-layout { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 1rem; }
+    .nav-links a { padding: 0.35rem 0.6rem; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ──────────── NAVBAR ──────────── -->
+<nav id="navbar">
+  <a href="#beranda" class="nav-brand">Pesisir<span>Bersih</span></a>
+  <ul class="nav-links">
+    <li><a href="#beranda">Beranda</a></li>
+    <li><a href="#tujuan">Tujuan</a></li>
+    <li><a href="#edukasi">Edukasi</a></li>
+    <li><a href="#laporan">Laporan</a></li>
+  </ul>
+</nav>
+
+<!-- ──────────── BERANDA / HERO ──────────── -->
+<section id="beranda">
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- Copy -->
+      <div class="hero-copy">
+        <div class="hero-badge">🌊 Inisiatif Komunitas Bengkulu</div>
+        <h1 class="hero-title">
+          Jaga Pesisir<br>
+          <em>Bengkulu</em><br>
+          Bersama.
+        </h1>
+        <p class="hero-desc">
+          Platform edukasi dan pelaporan sampah pesisir Provinsi Bengkulu — 
+          dari komunitas, untuk lingkungan yang lebih lestari.
+        </p>
+        <a href="#laporan" class="hero-cta">Kirim Laporan Sampah ↗</a>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-num" id="stat-total">0</div>
+            <div class="stat-label">Total Laporan Masuk</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">3<span>+</span></div>
+            <div class="stat-label">Lokasi Pantai Dipantau</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-today">0</div>
+            <div class="stat-label">Laporan Hari Ini</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual cards -->
+      <div class="hero-visual reveal">
+        <div class="beach-card">
+          <div class="beach-icon">📍</div>
+          <div>
+            <div class="beach-name">Pantai Panjang</div>
+            <div class="beach-desc">Pantai ikonik ±7 km — rawan sampah kiriman dan wisatawan.</div>
+          </div>
+        </div>
+        <div class="beach-card">
+          <div class="beach-icon">🌊</div>
+          <div>
+            <div class="beach-name">Pantai Kualo</div>
+            <div class="beach-desc">Dekat muara sungai — titik akumulasi sampah organik dan plastik.</div>
+          </div>
+        </div>
+        <div class="beach-card">
+          <div class="beach-icon">🏖️</div>
+          <div>
+            <div class="beach-name">Pantai Zakat</div>
+            <div class="beach-desc">Destinasi wisata keluarga yang butuh pemantauan intensif.</div>
+          </div>
+        </div>
+        <div class="beach-card">
+          <div class="beach-icon">♻️</div>
+          <div>
+            <div class="beach-name">Tentang Platform</div>
+            <div class="beach-desc">Sistem berbasis komunitas untuk kebersihan pesisir yang berkelanjutan.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Wave SVG -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#0a4f6e"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ──────────── TUJUAN ──────────── -->
+<section id="tujuan">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Mengapa Platform Ini Ada</div>
+      <h2 class="section-title">Tujuan Kami</h2>
+      <p class="section-sub">
+        Kami hadir untuk menjawab masalah nyata di pesisir Bengkulu — 
+        lewat edukasi digital dan partisipasi masyarakat.
+      </p>
+    </div>
+
+    <div class="goals-grid">
+      <div class="goal-item reveal">
+        <div class="goal-num">01</div>
+        <div class="goal-text">
+          <h4>Mengetahui Kondisi Aktual</h4>
+          <p>Mendokumentasikan kondisi sampah di kawasan pesisir Bengkulu secara real-time melalui laporan komunitas.</p>
+        </div>
+      </div>
+      <div class="goal-item reveal">
+        <div class="goal-num">02</div>
+        <div class="goal-text">
+          <h4>Menganalisis Dampak Lingkungan</h4>
+          <p>Membantu masyarakat memahami dampak jangka panjang sampah terhadap ekosistem laut dan kesehatan.</p>
+        </div>
+      </div>
+      <div class="goal-item reveal">
+        <div class="goal-num">03</div>
+        <div class="goal-text">
+          <h4>Meningkatkan Kesadaran Publik</h4>
+          <p>Menyediakan konten edukasi yang mudah dipahami dan dapat diakses siapapun, kapanpun.</p>
+        </div>
+      </div>
+      <div class="goal-item reveal">
+        <div class="goal-num">04</div>
+        <div class="goal-text">
+          <h4>Mendorong Partisipasi Aktif</h4>
+          <p>Mengajak masyarakat untuk berperan langsung menjaga kebersihan pesisir melalui sistem pelaporan.</p>
+        </div>
+      </div>
+      <div class="goal-item reveal">
+        <div class="goal-num">05</div>
+        <div class="goal-text">
+          <h4>Merancang Solusi Digital</h4>
+          <p>Membuktikan bahwa teknologi sederhana (HTML, CSS, JS) bisa menghasilkan dampak nyata bagi lingkungan.</p>
+        </div>
+      </div>
+      <div class="goal-item reveal">
+        <div class="goal-num">06</div>
+        <div class="goal-text">
+          <h4>Menjaga Warisan Alam Bengkulu</h4>
+          <p>Mendukung pelestarian kawasan Pantai Panjang, Pantai Kualo, dan Pantai Zakat untuk generasi mendatang.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── EDUKASI ──────────── -->
+<section id="edukasi">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Literasi Lingkungan Pesisir</div>
+      <h2 class="section-title">Kenali Sampah, Jaga Laut</h2>
+      <p class="section-sub">
+        Pahami jenis-jenis sampah, dampaknya, dan apa yang bisa kamu lakukan untuk Bengkulu yang lebih bersih.
+      </p>
+    </div>
+
+    <div class="edu-grid">
+
+      <!-- Organik -->
+      <div class="edu-card reveal" onclick="toggleEdu(this)">
+        <div class="edu-card-header">
+          <div class="edu-icon organic">🍃</div>
+          <div class="edu-card-title">Sampah Organik</div>
+          <div class="edu-toggle">▼</div>
+        </div>
+        <div class="edu-body">
+          <p>Sampah organik berasal dari makhluk hidup dan dapat terurai secara alami — seperti sisa makanan, daun, ranting, dan bangkai biota laut.</p>
+          <p>Meski terurai, penumpukan dalam jumlah besar di pesisir menyebabkan bau tidak sedap, berkembangnya bakteri berbahaya, dan penurunan kualitas air yang mengganggu ekosistem terumbu karang.</p>
+          <span class="fact-tag">💡 Penanganan</span>
+          <p>Sampah organik pantai sebaiknya dikumpulkan dan dikomposkan, bukan dibuang kembali ke laut.</p>
+        </div>
+      </div>
+
+      <!-- Plastik -->
+      <div class="edu-card reveal" onclick="toggleEdu(this)">
+        <div class="edu-card-header">
+          <div class="edu-icon plastic">🧴</div>
+          <div class="edu-card-title">Sampah Anorganik & Plastik</div>
+          <div class="edu-toggle">▼</div>
+        </div>
+        <div class="edu-body">
+          <p>Sampah anorganik — terutama plastik — adalah ancaman terbesar pesisir Bengkulu. Plastik membutuhkan ratusan tahun untuk terurai dan selama proses itu memecah menjadi <strong>mikroplastik</strong>.</p>
+          <p>Mikroplastik masuk ke rantai makanan laut. Ikan, penyu, dan mamalia laut menelannya — dan akhirnya masuk ke tubuh manusia.</p>
+          <span class="fact-tag">🌍 Fakta</span>
+          <p>Indonesia adalah penyumbang sampah plastik laut terbesar kedua di dunia. Pantai Bengkulu terdampak langsung dari arus Samudera Hindia.</p>
+        </div>
+      </div>
+
+      <!-- Ekosistem -->
+      <div class="edu-card reveal" onclick="toggleEdu(this)">
+        <div class="edu-card-header">
+          <div class="edu-icon eco">🐠</div>
+          <div class="edu-card-title">Dampak pada Ekosistem Laut</div>
+          <div class="edu-toggle">▼</div>
+        </div>
+        <div class="edu-body">
+          <p>Terumbu karang adalah ekosistem paling rentan. Sampah yang mengendap di atas karang menghambat fotosintesis, memicu pemutihan, dan akhirnya kematian karang.</p>
+          <p>Bengkulu memiliki kawasan karang di Pulau Tikus yang mulai terdampak. Mikroplastik terdeteksi di hampir semua sampel air dan biota laut di pesisir Bengkulu dalam penelitian terkini.</p>
+          <span class="fact-tag">⚠️ Peringatan</span>
+          <p>Partikel mikroplastik membawa racun kimia yang bioakumulasi di jaringan lemak hewan dan manusia.</p>
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="edu-card reveal" onclick="toggleEdu(this)">
+        <div class="edu-card-header">
+          <div class="edu-icon tips">💡</div>
+          <div class="edu-card-title">Cara Menjaga Kebersihan Pantai</div>
+          <div class="edu-toggle">▼</div>
+        </div>
+        <div class="edu-body">
+          <ul class="tips-list">
+            <li>Bawa pulang sampahmu — tidak ada tempat sampah yang cukup di pantai; bawa kantong sendiri.</li>
+            <li>Gunakan produk ramah lingkungan — hindari sedotan plastik, pilih botol isi ulang.</li>
+            <li>Ikut beach clean-up — daftarkan dirimu di komunitas lingkungan Bengkulu.</li>
+            <li>Laporkan temuan sampah — gunakan form di bawah untuk melaporkan kondisi pesisir.</li>
+            <li>Edukasi sekitarmu — ajak keluarga dan wisatawan memahami pentingnya menjaga pesisir.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── LAPORAN ──────────── -->
+<section id="laporan">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Partisipasi Komunitas</div>
+      <h2 class="section-title">Kirim Laporan Sampah</h2>
+      <p class="section-sub">
+        Temukan sampah di pesisir? Laporkan di sini agar bisa ditindaklanjuti oleh komunitas.
+      </p>
+    </div>
+
+    <div class="report-layout">
+
+      <!-- Form -->
+      <div class="form-card reveal">
+        <div class="form-group">
+          <label for="nama">Nama Pelapor</label>
+          <input type="text" id="nama" placeholder="Nama kamu..." autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="lokasi">Lokasi Pantai</label>
+          <select id="lokasi">
+            <option value="">— Pilih Lokasi —</option>
+            <option>Pantai Panjang</option>
+            <option>Pantai Kualo</option>
+            <option>Pantai Zakat</option>
+            <option>Pantai Tapak Paderi</option>
+            <option>Pantai Jakat</option>
+            <option>Lokasi Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="jenis">Jenis Sampah</label>
+          <select id="jenis">
+            <option value="">— Pilih Jenis —</option>
+            <option value="organik">Organik</option>
+            <option value="anorganik">Anorganik / Plastik</option>
+            <option value="campuran">Campuran</option>
+            <option value="b3">Limbah B3 / Berbahaya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="deskripsi">Deskripsi Kondisi</label>
+          <textarea id="deskripsi" placeholder="Jelaskan kondisi sampah yang kamu temukan..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="kirimLaporan()">
+          Kirim Laporan ↗
+        </button>
+        <div class="success-msg" id="successMsg">
+          ✓ Laporan berhasil dikirim! Terima kasih atas kepedulianmu.
+        </div>
+      </div>
+
+      <!-- Report list -->
+      <div class="report-list-panel reveal">
+        <div class="report-counter">
+          <strong id="counter-num">0</strong> laporan masuk
+        </div>
+        <div class="report-list" id="reportList">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🌊</div>
+            <p>Belum ada laporan masuk.<br>Jadilah yang pertama melapor!</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── FOOTER ──────────── -->
+<footer>
+  <p><strong>PesisirBersih</strong> — Platform Edukasi & Laporan Sampah Pesisir Bengkulu</p>
+  <p style="margin-top:0.4rem">Mata Kuliah Coding · Prodi Ilmu Komunikasi · Universitas Bengkulu · 2024</p>
+</footer>
+
+<script>
+  // ── Laporan state ──
+  let reports = [];
+
+  function updateStats() {
+    const today = new Date().toDateString();
+    const todayCount = reports.filter(r => new Date(r.time).toDateString() === today).length;
+    document.getElementById('stat-total').textContent  = reports.length;
+    document.getElementById('stat-today').textContent  = todayCount;
+    document.getElementById('counter-num').textContent = reports.length;
+  }
+
+  function kirimLaporan() {
+    const nama  = document.getElementById('nama').value.trim();
+    const lok   = document.getElementById('lokasi').value;
+    const jenis = document.getElementById('jenis').value;
+    const desc  = document.getElementById('deskripsi').value.trim();
+
+    if (!nama || !lok || !jenis || !desc) {
+      alert('Mohon lengkapi semua field sebelum mengirim laporan.');
+      return;
+    }
+
+    const now = new Date();
+    const timeStr = now.toLocaleString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+
+    reports.unshift({ nama, lokasi: lok, jenis, deskripsi: desc, time: now.toISOString(), timeStr });
+    renderReports();
+    updateStats();
+
+    // Reset form
+    ['nama','lokasi','jenis','deskripsi'].forEach(id => document.getElementById(id).value = '');
+    const msg = document.getElementById('successMsg');
+    msg.classList.add('show');
+    setTimeout(() => msg.classList.remove('show'), 3500);
+  }
+
+  const tagColors = { organik: 'organik', anorganik: 'anorganik', campuran: 'campuran', b3: 'b3' };
+  const tagLabels = { organik: 'Organik', anorganik: 'Anorganik/Plastik', campuran: 'Campuran', b3: 'Limbah B3' };
+
+  function renderReports() {
+    const list  = document.getElementById('reportList');
+    const empty = document.getElementById('emptyState');
+
+    if (reports.length === 0) {
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+
+    list.innerHTML = '<div class="empty-state" id="emptyState" style="display:none"></div>';
+
+    reports.forEach(r => {
+      const item = document.createElement('div');
+      item.className = 'report-item';
+      item.innerHTML = `
+        <div class="ri-header">
+          <span class="ri-name">${r.nama}</span>
+          <span class="ri-tag ${tagColors[r.jenis] || ''}">${tagLabels[r.jenis] || r.jenis}</span>
+        </div>
+        <div class="ri-loc">${r.lokasi}</div>
+        <div class="ri-desc">${r.deskripsi}</div>
+        <div class="ri-time">${r.timeStr}</div>
+      `;
+      list.appendChild(item);
+    });
+  }
+
+  // ── Accordion edukasi ──
+  function toggleEdu(card) {
+    card.classList.toggle('open');
+  }
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Active nav ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
